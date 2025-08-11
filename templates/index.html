@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-lg-12 text-center">
+            <h1 class="display-5 fw-bold text-primary mb-2">
+                Bienvenue sur le Système de Gestion Commerciale 🛒
+            </h1>
+            <p class="lead mb-4 text-secondary">
+                Gérez vos clients, produits, ventes et bénéficiez de recommandations intelligentes pour dynamiser votre activité !
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a class="btn btn-outline-secondary btn-lg shadow-sm" href="{{ url_for('clients') }}">👤 Tous les Clients</a>
+                <a class="btn btn-outline-secondary btn-lg shadow-sm" href="{{ url_for('produits') }}">📦 Tous les Produits</a>
+                <a class="btn btn-outline-secondary btn-lg shadow-sm" href="{{ url_for('transactions') }}">📑 Transactions</a>
+                <a class="btn btn-outline-secondary btn-lg shadow-sm" href="{{ url_for('stocks') }}">📉 Optimiser les Stocks</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Statistiques -->
+    <div class="row mb-4 justify-content-center">
+        <div class="col-md-3 mb-2">
+            <div class="card shadow border-0 text-center">
+                <div class="card-body">
+                    <h2 class="card-title text-primary display-6">{{ nb_clients or "..." }}</h2>
+                    <div class="text-muted">Clients</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-2">
+            <div class="card shadow border-0 text-center">
+                <div class="card-body">
+                    <h2 class="card-title text-primary display-6">{{ nb_produits or "..." }}</h2>
+                    <div class="text-muted">Produits</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-2">
+            <div class="card shadow border-0 text-center">
+                <div class="card-body">
+                    <h2 class="card-title text-primary display-6">{{ nb_transactions or "..." }}</h2>
+                    <div class="text-muted">Transactions</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meilleurs produits recommandés -->
+    <div class="row mb-2">
+        <div class="col-lg-12">
+            <h3 class="fw-bold mt-4 mb-3 text-primary">⭐ Produits les mieux notés 
+                <span class="fs-6 text-secondary">(Top 12)</span>
+            </h3>
+        </div>
+    </div>
+    <div class="row">
+        {% for produit, note_moyenne in produits_mieux_notes %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow border-0">
+                <img src="{{ url_for('static', filename='images/' + produit.image) }}" class="card-img-top" alt="{{ produit.nom }}" style="height: 160px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title text-secondary">{{ produit.nom }}</h5>
+                    <p class="mb-1">
+                        <span class="badge bg-primary">🌟 {{ note_moyenne|round(2) }}/5</span>
+                    </p>
+                    <p class="card-text mb-1"><strong>Catégorie :</strong> {{ produit.categorie }}</p>
+                    <p class="card-text"><strong>Prix :</strong> {{ produit.prix }} €</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
